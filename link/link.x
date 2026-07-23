@@ -5,7 +5,7 @@ MEMORY
   dport0_0_seg :                        org = 0x3FF00000, len = 0x10
   dram0_0_seg :                         org = 0x3FFE8000, len = 0x14000
   iram1_0_seg :                         org = 0x40100000, len = 0x8000
-  irom0_0_seg :                         org = 0x40208000, len = 0x58000
+  irom0_0_seg :                         org = 0x40201010, len = 0xE0000
 }
 
 PHDRS
@@ -19,7 +19,7 @@ PHDRS
 
 
 /*  Default entry point:  */
-ENTRY(call_user_start)
+ENTRY(call_user_start1)
 EXTERN(_DebugExceptionVector)
 EXTERN(_DoubleExceptionVector)
 EXTERN(_KernelExceptionVector)
@@ -78,7 +78,8 @@ SECTIONS
     *(.entry.text)
     *(.init.literal)
     *(.init)
-    /* SDK libraries that must be in IRAM */
+    /* SDK low-level init + Wi-Fi blobs must run from IRAM before cache enable */
+    *libdriver.a:(.text .text.* .literal .literal.*)
     *libmain.a:(.text .text.* .literal .literal.*)
     *libpp.a:(.text .text.* .literal .literal.*)
     _text_end = ABSOLUTE(.);

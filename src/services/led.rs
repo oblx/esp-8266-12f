@@ -3,22 +3,16 @@
 //! Active-low blue LED on GPIO2. Boot sequence: on, then off.
 //! Supports on/off/blink with configurable interval via HTTP.
 
-use crate::gpio;
-use crate::sdk;
-use crate::state;
-
-pub enum LedMode {
-	Off,
-	On,
-	Blink,
-}
+use crate::hal::{gpio, timer as hal_timer};
+use crate::platform::wdt;
+use crate::services::state;
 
 /// Initialize LED: turn on during boot, then off after delay.
 pub fn boot_sequence() {
 	gpio::output_high(gpio::PIN_LED);
 	for _ in 0..2 {
-		sdk::wdt::feed();
-		sdk::timer::delay_us(10_000);
+		wdt::feed();
+		hal_timer::delay_us(10_000);
 	}
 	gpio::output_low(gpio::PIN_LED);
 }

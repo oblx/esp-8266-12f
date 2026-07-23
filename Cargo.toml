@@ -18,8 +18,5 @@ panic-halt = "0.2"
 lto = true
 opt-level = 1
 
-[profile.dev.package.compiler_builtins]
-overflow-checks = false
-
 [profile.release]
 lto = true

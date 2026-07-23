@@ -1,11 +1,12 @@
 //! WiFi STA domain logic.
 
-use crate::sdk::wifi as w;
+use crate::hal::uart;
+use crate::platform::wifi as w;
 
 /// Initialize station with SSID/password.
 pub fn init_sta(ssid: &[u8], password: &[u8]) {
 	unsafe {
-		w::set_opmode(w::STATION_MODE);
+		w::set_opmode_current(w::STATION_MODE);
 
 		let mut cfg: w::Config = core::mem::zeroed();
 		let ssid_len = ssid.len().min(31);
@@ -15,20 +16,12 @@ pub fn init_sta(ssid: &[u8], password: &[u8]) {
 		cfg.bssid_set = 0;
 		cfg.open_and_wep_mode_disable = 0;
 		cfg.all_channel_scan = 0;
+		cfg.threshold.rssi = -127;
+		cfg.threshold.authmode = 0;
 
-		w::station_set_config(&mut cfg);
-		w::station_set_auto_connect(1);
-		w::station_connect();
+		if !w::station_set_config_current(&mut cfg) { uart::puts("cfg fail\n"); return; }
+		if !w::station_connect() { uart::puts("conn fail\n"); return; }
 		w::station_dhcpc_start();
-	}
-}
-
-/// Get station IP info as (ip, mask, gw) u32 LE.
-pub fn get_sta_ip() -> (u32, u32, u32) {
-	unsafe {
-		let mut info: w::IpInfo = core::mem::zeroed();
-		w::get_sta_ip_info(&mut info);
-		(info.ip, info.netmask, info.gw)
 	}
 }
 

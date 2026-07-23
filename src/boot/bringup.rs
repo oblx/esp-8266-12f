@@ -1,7 +1,7 @@
-//! Boot-time partition table and CPU setup.
+//! Boot-time partition table and pre-init.
 
-use crate::ffi;
-use crate::sdk::uart;
+use crate::hal::uart;
+use crate::platform::{ffi, system};
 
 // Partition table for 4MB flash (map 6 = 32M_MAP_1024_1024)
 static PARTITION_TABLE: [ffi::partition_item_t; 6] = [
@@ -43,19 +43,14 @@ pub unsafe extern "C" fn user_pre_init() {
 	uart::putc(b'P');
 	uart::putc(b'\n');
 	uart::puts("pre_init\n");
-	let ok = ffi::system_partition_table_regist(
+	let ok = system::partition_table_regist(
 		PARTITION_TABLE.as_ptr(),
 		PARTITION_TABLE.len() as u32,
 		ffi::SPI_FLASH_SIZE_MAP,
 	);
-	if ok == 0 {
+	if !ok {
 		uart::puts("PART FAIL\n");
 		loop {}
 	}
 	uart::puts("PART OK\n");
-}
-
-/// Set CPU frequency (80 or 160 MHz).
-pub unsafe fn set_cpu_freq(mhz: u8) {
-	ffi::system_update_cpu_freq(mhz);
 }
