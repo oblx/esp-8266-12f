@@ -1,0 +1,18 @@
+[build]
+target = "xtensa-esp8266-none-elf"
+
+[target.xtensa-esp8266-none-elf]
+rustflags = [
+	"-C", "link-arg=-Tld/link.x",
+	"-C", "link-arg=-Lld",
+	"-C", "link-arg=-Llib",
+	"-C", "link-arg=-nostdlib",
+	"-C", "link-arg=-Wl,--no-check-sections",
+	"-C", "link-arg=-Wl,-static",
+	"-C", "link-arg=-Wl,--gc-sections",
+	"-C", "link-arg=-Wl,-EL",
+	"-C", "link-arg=-u", "-C", "link-arg=call_user_start1",
+	"-C", "link-arg=-u", "-C", "link-arg=call_user_start",
+	"-C", "link-arg=-mlongcalls",
+	"-C", "link-arg=-mtext-section-literals",
+]

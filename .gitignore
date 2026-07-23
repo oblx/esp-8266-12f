@@ -1,0 +1,7 @@
+/target
+*.bin
+*.elf
+*.o
+*.a
+!lib/*.a
+.env.local
