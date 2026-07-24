@@ -5,7 +5,7 @@ use core::ffi::c_void;
 use core::ptr::addr_of_mut;
 use esp_12f::hal::{gpio, uart};
 use esp_12f::platform::{system, timer as sdk_timer, wifi};
-use esp_12f::services::{http_routes, http_server, led, wifi_sta};
+use esp_12f::services::{http, led, wifi_sta};
 
 // ETS timer backing for LED blink.
 static mut BLINK_TIMER: [u32; 8] = [0; 8];
@@ -26,7 +26,7 @@ unsafe extern "C" fn wifi_event_cb(event: *mut wifi::Event) {
 	match ev.event {
 		wifi::EVENT_STAMODE_GOT_IP => {
 			put_ip(ev.event_info.got_ip.ip);
-			http_server::start_with_handler(config::WEB_PORT, http_routes::handle_request);
+			http::start_with_handler(config::WEB_PORT, http::handle_request);
 		}
 		_ => {}
 	}

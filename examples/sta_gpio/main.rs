@@ -15,7 +15,7 @@ mod config;
 
 use esp_12f::hal::{gpio, uart};
 use esp_12f::platform::{system, wifi};
-use esp_12f::services::{http_routes, http_server, wifi_sta};
+use esp_12f::services::{http, wifi_sta};
 
 unsafe extern "C" fn wifi_event_cb(event: *mut wifi::Event) {
 	if event.is_null() {
@@ -24,7 +24,7 @@ unsafe extern "C" fn wifi_event_cb(event: *mut wifi::Event) {
 	let ev = &*event;
 	if ev.event == wifi::EVENT_STAMODE_GOT_IP {
 		put_ip(ev.event_info.got_ip.ip);
-		http_server::start_with_handler(config::WEB_PORT, http_routes::handle_gpio_request);
+		http::start_with_handler(config::WEB_PORT, http::handle_gpio_request);
 	}
 }
 

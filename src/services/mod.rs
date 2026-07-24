@@ -1,8 +1,6 @@
-//! Device services composed on top of HAL + platform FFI.
+//! Application services on HAL + platform.
 
-pub mod http_routes;
-pub mod http_server;
-pub mod http_util;
+pub mod http;
 pub mod led;
 pub mod state;
 pub mod wifi_sta;

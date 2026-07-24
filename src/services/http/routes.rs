@@ -1,11 +1,8 @@
-//! Stock HTTP handlers built from `http_util` + services.
-//!
-//! Examples may inject these via `http_server::start_with_handler`, or ship
-//! their own `unsafe fn(*mut c_char, u16) -> &'static str`.
+//! Stock handlers. Inject via `http::start_with_handler`.
 
 use crate::hal::gpio;
 use crate::platform::system;
-use crate::services::http_util as http;
+use crate::services::http::util as http;
 use crate::services::{led, state, wifi_sta};
 use core::ffi::c_char;
 
