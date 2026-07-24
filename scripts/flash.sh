@@ -11,6 +11,6 @@ esptool --chip esp8266 elf2image \
 esptool --port /dev/ttyUSB0 --baud 115200 write-flash --flash-size 4MB \
   0x00000 target/0x00000.bin \
   0x08000 target/0x08000.bin \
-  0x3FB000 "$HOME/esp/ESP8266_NONOS_SDK/bin/blank.bin" \
-  0x3FC000 "$HOME/esp/ESP8266_NONOS_SDK/bin/esp_init_data_default_v08.bin"
-echo "Flash done. Monitor: python3 -c \"import serial; s=serial.Serial('/dev/ttyUSB0',74880); [s.read(1) for _ in iter(int,1)]\""
+  0x3FB000 vendor/sdk-bin/blank.bin \
+  0x3FC000 vendor/sdk-bin/esp_init_data_default_v08.bin
+echo "Flash done. Monitor: python3 -c \"import serial,time; s=serial.Serial('/dev/ttyUSB0',115200,timeout=1); [print(s.read(256).decode('utf-8','replace'),end='') or time.sleep(0.05) for _ in iter(int,1)]\""

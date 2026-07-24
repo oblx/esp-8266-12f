@@ -24,6 +24,16 @@ Author: Oblx &lt;code@oblx.dev&gt; | License: MIT OR Apache-2.0
 | LED | Boot sequence + on/off/blink via HTTP |
 | GPIO | Output set/read via HTTP |
 
+## Prerequisites
+
+- Rust with the `esp` toolchain and `xtensa-esp8266-none-elf` target.
+- `xtensa-lx106-elf-gcc` and binutils (tested with the Espressif 8.4.0 toolchain).
+- `esptool` for flashing.
+- A copy of `~/export-esp.sh` or equivalent environment setup for the toolchain.
+
+The repo is otherwise self-contained: the Non-OS SDK static libraries and the
+required flash init data are vendored under `vendor/`.
+
 ## Build
 
 ```bash
@@ -40,8 +50,8 @@ esptool --chip esp8266 elf2image \
 esptool --port /dev/ttyUSB0 --baud 115200 write-flash --flash-size 4MB \
   0x00000 target/0x00000.bin \
   0x08000 target/0x08000.bin \
-  0x3FB000 "$HOME/esp/ESP8266_NONOS_SDK/bin/blank.bin" \
-  0x3FC000 "$HOME/esp/ESP8266_NONOS_SDK/bin/esp_init_data_default_v08.bin"
+  0x3FB000 vendor/sdk-bin/blank.bin \
+  0x3FC000 vendor/sdk-bin/esp_init_data_default_v08.bin
 ```
 
 Or: `scripts/flash.sh`
@@ -161,6 +171,19 @@ wifi_event_cb (IROM):
 - **libphy.a**: No-ops `fix_cache_bug` (disables IROM cache while running from IROM — breaks our flow).
 
 Patched libs are placed in `OUT_DIR`; unpatched vendor libs are copied so the linker only finds our versions.
+
+## Third-party assets
+
+- `vendor/sdk-libs/*.a` and `vendor/sdk-bin/*.bin` are unmodified artifacts
+  from the **Espressif ESP8266 Non-OS SDK v3.0.6**, redistributed under the
+  Espressif MIT License. See `vendor/NOTICE.md`.
+- `link/eagle.rom.addr.v6.ld` is the SDK ROM symbol address list.
+- `link/link.x` is derived from the SDK `eagle.app.v6.ld` linker script and
+  heavily modified for this Rust firmware layout.
+- `panic-halt` is a crates.io dependency (MIT OR Apache-2.0).
+
+All Rust source in `src/`, `build.rs`, and `scripts/flash.sh` are original
+work licensed `MIT OR Apache-2.0`.
 
 ## Linker script (`link/link.x`)
 
