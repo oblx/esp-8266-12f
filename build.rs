@@ -124,6 +124,7 @@ patch_lib(
 ("system_param_load", "__real_system_param_load"),
 ("system_param_save_with_protect", "__real_system_param_save_with_protect"),
 ("wifi_param_save_protect_with_check", "__real_wifi_param_save_protect_with_check"),
+("system_get_flash_size_map", "__real_system_get_flash_size_map"),
 ],
 &[
 "wifi_param_save_protect_with_check",

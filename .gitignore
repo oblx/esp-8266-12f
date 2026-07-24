@@ -3,7 +3,6 @@
 *.elf
 *.o
 *.a
-!lib/*.a
 .env
 .env.local
 *.bak
@@ -11,7 +10,7 @@
 *.bakp
 *.bak_mb
 
-# Vendored SDK assets (override parent **/*.a / **/*.bin ignores)
+# Vendored SDK assets (override broader *.a / *.bin ignores)
 !vendor/sdk-libs/*.a
 !vendor/sdk-bin/*.bin
 !Cargo.lock

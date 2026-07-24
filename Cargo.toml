@@ -2,14 +2,31 @@
 name = "esp-12f"
 version = "0.1.0"
 edition = "2021"
-description = "ESP8266 ESP-12F firmware: STA, HTTP server, LED/GPIO control"
+description = "ESP8266 ESP-12F no_std library: Non-OS SDK FFI, HAL, STA, HTTP, GPIO"
 license = "MIT OR Apache-2.0"
 authors = ["Oblx <code@oblx.dev>"]
+repository = "https://github.com/oblx/esp-12f"
+readme = "README.md"
+keywords = ["esp8266", "embedded", "wifi", "no-std"]
+categories = ["embedded", "no-std"]
 build = "build.rs"
+autobins = false
 
-[[bin]]
-name = "esp-12f"
-path = "src/main.rs"
+[lib]
+name = "esp_12f"
+path = "src/lib.rs"
+
+[[example]]
+name = "blinky"
+path = "examples/blinky/main.rs"
+
+[[example]]
+name = "sta_gpio"
+path = "examples/sta_gpio/main.rs"
+
+[[example]]
+name = "sta_http"
+path = "examples/sta_http/main.rs"
 
 [dependencies]
 panic-halt = "0.2"
@@ -20,3 +37,4 @@ opt-level = 1
 
 [profile.release]
 lto = true
+opt-level = 3

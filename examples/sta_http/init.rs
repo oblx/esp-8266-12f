@@ -1,11 +1,11 @@
-//! Composition root: `user_init` and SDK callbacks.
+//! Composition root: `user_init` and SDK callbacks for the STA+HTTP example.
 
-use crate::app::config;
-use crate::hal::{gpio, uart};
-use crate::platform::{system, timer as sdk_timer, wifi};
-use crate::services::{http_server, led, wifi_sta};
+use crate::config;
 use core::ffi::c_void;
 use core::ptr::addr_of_mut;
+use esp_12f::hal::{gpio, uart};
+use esp_12f::platform::{system, timer as sdk_timer, wifi};
+use esp_12f::services::{http_routes, http_server, led, wifi_sta};
 
 // ETS timer backing for LED blink.
 static mut BLINK_TIMER: [u32; 8] = [0; 8];
@@ -26,7 +26,7 @@ unsafe extern "C" fn wifi_event_cb(event: *mut wifi::Event) {
 	match ev.event {
 		wifi::EVENT_STAMODE_GOT_IP => {
 			put_ip(ev.event_info.got_ip.ip);
-			http_server::start(config::WEB_PORT);
+			http_server::start_with_handler(config::WEB_PORT, http_routes::handle_request);
 		}
 		_ => {}
 	}
@@ -100,7 +100,7 @@ unsafe fn start_blink_timer() {
 	);
 	sdk_timer::arm_ms(
 		addr_of_mut!(BLINK_TIMER) as *mut c_void,
-		crate::services::state::led_interval(),
+		esp_12f::services::state::led_interval(),
 		true,
 	);
 }
