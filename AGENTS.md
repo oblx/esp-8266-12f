@@ -1,24 +1,21 @@
 # Agent notes
-
 ## Verify
 ```bash
 source ~/export-esp.sh
 export PATH="$HOME/esp/xtensa-lx106-elf/bin:$HOME/.local/bin:$PATH"
 set -a; source .env; set +a
 cargo +esp build --release --examples -Zbuild-std=core,compiler_builtins
-scripts/flash.sh blinky|sta_gpio|sta_http
+ESP12F_ESPTOOL_PREFIX="sudo -S -E" scripts/flash.sh blinky|sta_gpio|sta_http
 python3 scripts/monitor.py
 ```
-
 ## Invariants
-- Flash size flag is always **`4MB-c1`** (map 6), never bare `4MB`.
-- `system_param_sector_start` is a **sector index**.
-- `flashchip` is a **pointer** at `0x3fffc714`.
-- Prefer linker symbols for SDK globals; BSS addresses move.
-- Do not edit `vendor/sdk-libs/*` in place — patch via `build.rs` into `OUT_DIR`.
-- Tabs in Rust/shell; keep handlers free of new crates.
-
+- Flash flag always **`4MB-c1`** (map 6), never bare `4MB`
+- `system_param_sector_start` = **sector index**
+- `flashchip` = **pointer** @ `0x3fffc714`
+- SDK globals via linker symbols (BSS moves)
+- Patch vendor libs only via `build.rs` → `OUT_DIR`
+- Tabs · no new crates · docs ≤100 lines · doctrine not prose
 ## Layout
-- Library: `src/lib.rs` → boot/hal/platform/services
-- Apps: `examples/*/user_init`
-- Learn: `docs/learn/*.md`
+lib `src/` · apps `examples/*/user_init` · learn `docs/learn/` · SDK `vendor/`
+## Future (not blocking OSS)
+Host mock of `espconn` recv · optional `no_wifi` size strip · dialout udev (drop sudo)

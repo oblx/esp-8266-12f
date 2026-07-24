@@ -5,12 +5,12 @@ edition = "2021"
 description = "ESP8266 ESP-12F no_std library: Non-OS SDK FFI, HAL, STA, HTTP, GPIO"
 license = "MIT OR Apache-2.0"
 authors = ["Oblx <code@oblx.dev>"]
-repository = "https://github.com/oblx/esp-12f"
 readme = "README.md"
 keywords = ["esp8266", "embedded", "wifi", "no-std"]
 categories = ["embedded", "no-std"]
 build = "build.rs"
 autobins = false
+publish = false
 
 [lib]
 name = "esp_12f"
@@ -29,7 +29,6 @@ name = "sta_http"
 path = "examples/sta_http/main.rs"
 
 [dependencies]
-panic-halt = "0.2"
 
 [profile.dev]
 lto = true
