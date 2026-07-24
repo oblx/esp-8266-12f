@@ -40,7 +40,17 @@ jobs:
           test -f docs/http.md
           test -f docs/examples.md
           test -f docs/ci.md
-          bash scripts/ci/gate-no-hardcode.sh .gitea/workflows
+      - name: hardcode-gate
+        run: |
+          set -euo pipefail
+          fail=0
+          for n in github.com gaston sleipnir pochtl mjolnir quetzal 192.168. 10.; do
+            if grep -RnF --exclude='ci.yaml' -- "$n" .gitea/workflows >/dev/null 2>&1; then
+              echo "hardcode '$n' in .gitea/workflows"
+              fail=1
+            fi
+          done
+          exit "$fail"
       - name: docs-gate
         run: |
           set -euo pipefail

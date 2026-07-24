@@ -17,5 +17,5 @@ python3 scripts/monitor.py
 | layout | folder = domain · docs named by domain · no numbered dump folders |
 | deps | no crates.io |
 | ci yaml | vars+secrets only · no hostnames |
-| mirror | `GH_DEPLOY_KEY_${ESP8266_12F_GH_DEPLOY_SLOT}` |
+| mirror | `GH_DEPLOY_KEY` · strip `.gitea` before github push |
 Future: host `espconn` mock · `no_wifi` size feature · dialout udev · xtensa compile on T3.
