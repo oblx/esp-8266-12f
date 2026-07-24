@@ -23,7 +23,7 @@ jobs:
           : "${GITEA_TOKEN:?}" "${GITEA_REPO:?}" "${GITEA_SHA:?}"
           git init
           git remote add origin "https://git.iot/${GITEA_REPO}.git"
-          git -c http.extraHeader="AUTHORIZATION: token ${GITEA_TOKEN}" fetch --depth 1 origin "${GITEA_SHA}"
+          git -c http.extraHeader="AUTHORIZATION: token ${GITEA_TOKEN}" fetch origin "${GITEA_SHA}"
           git checkout --force FETCH_HEAD
       - name: push-github
         env:
