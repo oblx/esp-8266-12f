@@ -16,4 +16,6 @@ python3 scripts/monitor.py
 | vendor `.a` | patch via `build.rs` only |
 | layout | folder = domain · docs named by domain · no numbered dump folders |
 | deps | no crates.io |
-Future: host `espconn` mock · `no_wifi` size feature · dialout udev.
+| ci yaml | vars+secrets only · no hostnames |
+| mirror | `GH_DEPLOY_KEY_${ESP8266_12F_GH_DEPLOY_SLOT}` |
+Future: host `espconn` mock · `no_wifi` size feature · dialout udev · xtensa compile on T3.

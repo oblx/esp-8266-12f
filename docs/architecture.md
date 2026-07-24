@@ -19,4 +19,5 @@ src/boot ── IRAM entry + partition regist (before user_init)
 | vendor | `vendor/` | unmodified Non-OS archives + RF/PHY bins |
 | link | `link/` | IRAM-first script + ROM symbols |
 | build | `build.rs` | copy/rename `.a` → `OUT_DIR` |
+| ci | `.gitea/workflows/` | validate · GitHub mirror · ship/kiosk |
 **Law:** examples compose; lib does not embed Wi-Fi credentials or product routes beyond stock helpers.

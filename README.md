@@ -48,5 +48,8 @@ http::start_with_handler(port, http::handle_request);
 | `docs/sdk.md` | vendor + `build.rs` overrides |
 | `docs/http.md` | handler injection |
 | `docs/examples.md` | what each binary proves |
+| `docs/ci.md` | Gitea Actions · GitHub mirror · key slots |
 | `vendor/NOTICE.md` | Espressif terms |
 | `AGENTS.md` | agent verify invariants |
+## CI
+Gitea source of truth · mirror to public GitHub on `main` · ship tags `ship/esp8266-12f-*` + kiosk poke. Zero hardcode in YAML — see `docs/ci.md`.

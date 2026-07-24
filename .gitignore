@@ -14,3 +14,4 @@
 !vendor/sdk-libs/*.a
 !vendor/sdk-bin/*.bin
 !Cargo.lock
+.ci-secrets/
