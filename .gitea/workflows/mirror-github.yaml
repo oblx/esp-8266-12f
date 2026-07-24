@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           : "${GH_SSH_HOST:?}" "${GH_REPO:?}" "${GH_BRANCH:?}" "${GH_KEY_B64:?}"
           umask 077
-          KEY=$(mktemp)
+          KEY="./.gh_key"
           trap 'rm -f "$KEY"' EXIT
           printf '%s' "$GH_KEY_B64" | base64 -d >"$KEY"
           chmod 600 "$KEY"
