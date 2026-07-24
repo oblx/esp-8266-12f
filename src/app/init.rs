@@ -65,7 +65,7 @@ unsafe fn put_ip(ip: u32) {
 	for b in [b'I', b'P', b' '] { s[p] = b; p += 1; }
 	for i in 0..4 {
 		if i > 0 { s[p] = b'.'; p += 1; }
-		let octet = ((ip >> (24 - i * 8)) & 0xff) as u8;
+		let octet = ((ip >> (i * 8)) & 0xff) as u8;
 		p += put_u8(octet, s.as_mut_ptr().add(p));
 	}
 	s[p] = b'\n'; p += 1;
@@ -75,17 +75,19 @@ unsafe fn put_ip(ip: u32) {
 /// Main application entry called by boot.S after system init.
 #[no_mangle]
 pub unsafe extern "C" fn user_init() {
+	uart::set_baud(config::BAUD);
 	uart::puts("user_init\n");
 	system::set_cpu_freq(160);
 	gpio::init();
 	led::boot_sequence();
-	init_wifi();
 	led::blink(500);
 	start_blink_timer();
+	system::init_done_cb(init_done);
 	uart::puts("init done\n");
 }
 
-unsafe fn init_wifi() {
+unsafe extern "C" fn init_done() {
+	uart::puts("done_cb\n");
 	wifi_sta::set_event_handler(wifi_event_cb);
 	wifi_sta::init_sta(config::STA_SSID, config::STA_PASS);
 }

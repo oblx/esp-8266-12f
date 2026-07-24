@@ -5,7 +5,6 @@ target = "xtensa-esp8266-none-elf"
 rustflags = [
 	"-C", "link-arg=-Tlink/link.x",
 	"-C", "link-arg=-Llink",
-	"-C", "link-arg=-Lvendor/sdk-libs",
 	"-C", "link-arg=-nostdlib",
 	"-C", "link-arg=-Wl,--no-check-sections",
 	"-C", "link-arg=-Wl,-static",

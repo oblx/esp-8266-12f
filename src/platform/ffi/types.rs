@@ -37,8 +37,8 @@ pub struct esp_tcp {
 
 #[repr(C)]
 pub struct espconn {
-	pub type_: uint8,
-	pub state: uint8,
+	pub type_: c_int,
+	pub state: c_int,
 	pub proto: espconn_proto,
 	pub recv_callback: espconn_recv_callback,
 	pub sent_callback: espconn_sent_callback,

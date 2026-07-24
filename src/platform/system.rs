@@ -12,11 +12,7 @@ pub unsafe fn set_cpu_freq(mhz: u8) {
 	ffi::system_update_cpu_freq(mhz);
 }
 
-/// Register SDK partition table.
-pub unsafe fn partition_table_regist(
-	table: *const ffi::partition_item_t,
-	num: u32,
-	map: u32,
-) -> bool {
-	ffi::system_partition_table_regist(table, num, map) != 0
+/// Register callback invoked after SDK initialization is complete.
+pub unsafe fn init_done_cb(cb: unsafe extern "C" fn()) {
+	ffi::system_init_done_cb(cb);
 }

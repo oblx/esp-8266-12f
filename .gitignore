@@ -4,4 +4,9 @@
 *.o
 *.a
 !lib/*.a
+.env
 .env.local
+*.bak
+*.bak2
+*.bakp
+*.bak_mb

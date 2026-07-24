@@ -13,3 +13,9 @@ pub fn puts(s: &str) {
 		putc(b);
 	}
 }
+
+/// Set UART0 baud rate.
+pub fn set_baud(baud: u32) {
+	const UART_CLK_FREQ: u32 = 80_000_000;
+	unsafe { crate::platform::ffi::uart_div_modify(0, UART_CLK_FREQ / baud) };
+}

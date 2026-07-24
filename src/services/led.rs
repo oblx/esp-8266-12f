@@ -1,34 +1,34 @@
 //! LED control module.
 //!
-//! Active-low blue LED on GPIO2. Boot sequence: on, then off.
+//! Active-low blue LED on GPIO2. `on` drives the pin low, `off` drives it high.
 //! Supports on/off/blink with configurable interval via HTTP.
 
 use crate::hal::{gpio, timer as hal_timer};
 use crate::platform::wdt;
 use crate::services::state;
 
-/// Initialize LED: turn on during boot, then off after delay.
+/// Boot sequence: turn LED on briefly, then off.
 pub fn boot_sequence() {
-	gpio::output_high(gpio::PIN_LED);
+	gpio::output_low(gpio::PIN_LED);
 	for _ in 0..2 {
 		wdt::feed();
 		hal_timer::delay_us(10_000);
 	}
-	gpio::output_low(gpio::PIN_LED);
-}
-
-/// Set LED on (active-low: drive high to turn on).
-pub fn on() {
-	state::set_led_blink(false);
-	state::set_led_on(true);
 	gpio::output_high(gpio::PIN_LED);
 }
 
-/// Set LED off (active-low: drive low to turn off).
+/// Turn LED on (active-low: drive low).
+pub fn on() {
+	state::set_led_blink(false);
+	state::set_led_on(true);
+	gpio::output_low(gpio::PIN_LED);
+}
+
+/// Turn LED off (active-low: drive high).
 pub fn off() {
 	state::set_led_blink(false);
 	state::set_led_on(false);
-	gpio::output_low(gpio::PIN_LED);
+	gpio::output_high(gpio::PIN_LED);
 }
 
 /// Start blinking with given interval in ms.

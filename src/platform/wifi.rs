@@ -9,19 +9,9 @@ pub use crate::platform::ffi::station_config as Config;
 pub use crate::platform::ffi::wifi_event_handler_cb_t as EventHandler;
 pub use crate::platform::ffi::System_Event_t as Event;
 
-/// Set Wi-Fi opmode (saved to flash).
-pub fn set_opmode(mode: u8) {
-	unsafe { crate::platform::ffi::wifi_set_opmode(mode) };
-}
-
 /// Set current Wi-Fi opmode immediately (no flash wait).
 pub fn set_opmode_current(mode: u8) {
 	unsafe { crate::platform::ffi::wifi_set_opmode_current(mode) };
-}
-
-/// Set station config (saved to flash).
-pub unsafe fn station_set_config(cfg: *mut Config) -> bool {
-	crate::platform::ffi::wifi_station_set_config(cfg) != 0
 }
 
 /// Set current station config immediately.
@@ -37,11 +27,6 @@ pub fn set_event_handler(cb: EventHandler) {
 /// Connect to AP.
 pub unsafe fn station_connect() -> bool {
 	crate::platform::ffi::wifi_station_connect() != 0
-}
-
-/// Enable/disable auto-connect.
-pub unsafe fn station_set_auto_connect(set: u8) -> bool {
-	crate::platform::ffi::wifi_station_set_auto_connect(set) != 0
 }
 
 /// Get station connection status.

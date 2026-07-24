@@ -12,6 +12,7 @@ extern "C" {
 	pub fn system_get_free_heap_size() -> uint32;
 	pub fn system_update_cpu_freq(freq: uint8) -> bool_t;
 	pub fn system_soft_wdt_feed();
+	pub fn system_init_done_cb(cb: unsafe extern "C" fn());
 
 	// WiFi STA
 	pub fn wifi_set_opmode(opmode: uint8) -> bool_t;
@@ -30,6 +31,9 @@ extern "C" {
 	pub fn espconn_disconnect(espconn: *mut espconn) -> sint8;
 	pub fn espconn_tcp_set_max_con_allow(espconn: *mut espconn, num: uint8) -> sint8;
 	pub fn espconn_set_opt(espconn: *mut espconn, opt: uint8) -> sint8;
+
+	// UART
+	pub fn uart_div_modify(uart_no: uint8, div: uint32);
 
 	// Timers
 	pub fn ets_timer_setfn(ptimer: *mut c_void, pfunction: *const c_void, parg: *mut c_void);
