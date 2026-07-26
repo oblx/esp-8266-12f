@@ -1,6 +1,6 @@
 # esp-8266-12f
 ESP8266 ESP-12F · Rust `no_std` lib + examples over **embedded** Non-OS SDK binaries.
-**MIT OR Apache-2.0** (Rust) · Espressif MIT ESP8266-only (`vendor/`)
+**MIT** (Rust) · Espressif MIT ESP8266-only (`vendor/`)
 ## Tree
 ```
 src/
@@ -38,7 +38,7 @@ http::start_with_handler(port, http::handle_request);
 - Flash size flag: **`4MB-c1` only** (map 6) — see `docs/flash.md`
 - Boot path: `docs/boot.md` · SDK renames: `docs/sdk.md`
 - crates.io deps: **0** (`#[panic_handler]` in `src/lib.rs`)
-- Dual Rust license = ecosystem default (Apache patent grant **or** MIT)
+- License: MIT
 ## Docs map
 | file | SSOT for |
 |-|-|
