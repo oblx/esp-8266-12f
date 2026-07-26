@@ -1,6 +1,6 @@
 # esp-8266-12f
 ESP8266 ESP-12F · Rust `no_std` lib + examples over **embedded** Non-OS SDK binaries.
-**MIT OR Apache-2.0** (Rust) · Espressif MIT ESP8266-only (`vendor/`) · Oblx \<code@oblx.dev\>
+**MIT OR Apache-2.0** (Rust) · Espressif MIT ESP8266-only (`vendor/`)
 ## Tree
 ```
 src/
